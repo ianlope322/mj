@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M3U Web Player Example</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 1.1em;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 0;
+            min-height: 600px;
+        }
+
+        .player-section {
+            padding: 30px;
+            background: #f8f9fa;
+        }
+
+        .video-container {
+            background: #000;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            margin-bottom: 20px;
+        }
+
+        #video-player {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .player-controls {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        #now-playing {
+            font-size: 1.3em;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .control-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .control-buttons button {
+            flex: 1;
+            padding: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .control-buttons button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .control-buttons button:active {
+            transform: translateY(0);
+        }
+
+        .channel-section {
+            background: white;
+            border-left: 1px solid #e9ecef;
+            overflow-y: auto;
+            max-height: calc(100vh - 200px);
+        }
+
+        .m3u-search, .m3u-group-filter {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #dee2e6;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+
+        .m3u-search {
+            border-radius: 8px 8px 0 0;
+            border-bottom: none;
+        }
+
+        .m3u-group-filter {
+            border-radius: 0 0 8px 8px;
+            margin-bottom: 20px;
+        }
+
+        .m3u-search:focus, .m3u-group-filter:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .m3u-channel-group {
+            margin-bottom: 20px;
+        }
+
+        .m3u-group-title {
+            background: #f8f9fa;
+            padding: 10px 15px;
+            font-size: 0.9em;
+            font-weight: 600;
+            color: #6c757d;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .m3u-channel-list {
+            list-style: none;
+        }
+
+        .m3u-channel-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            border-bottom: 1px solid #f1f3f5;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .m3u-channel-item:hover {
+            background: #f8f9fa;
+        }
+
+        .m3u-channel-item.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .m3u-channel-item.active .m3u-channel-name {
+            color: white;
+        }
+
+        .m3u-channel-logo {
+            width: 40px;
+            height: 40px;
+            object-fit: contain;
+            margin-right: 12px;
+            border-radius: 6px;
+            background: white;
+            padding: 2px;
+        }
+
+        .m3u-channel-name {
+            flex: 1;
+            font-size: 0.95em;
+            color: #333;
+        }
+
+        .m3u-play-btn {
+            background: #28a745;
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 0.8em;
+            transition: background-color 0.2s, transform 0.2s;
+        }
+
+        .m3u-play-btn:hover {
+            background: #218838;
+            transform: scale(1.1);
+        }
+
+        .loading {
+            text-align: center;
+            padding: 50px;
+            color: #6c757d;
+        }
+
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px;
+        }
+
+        .stats {
+            background: white;
+            padding: 20px;
+            margin: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .stats h3 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .stat-value {
+            font-size: 2em;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .stat-label {
+            font-size: 0.9em;
+            color: #6c757d;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+
+            .channel-section {
+                border-left: none;
+                border-top: 1px solid #e9ecef;
+                max-height: 400px;
+            }
+
+            .header h1 {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎬 M3U Web Player</h1>
+            <p>Stream your favorite TV channels directly in your browser</p>
+        </div>
+
+        <div class="main-content">
+            <div class="player-section">
+                <div class="video-container">
+                    <video id="video-player" controls></video>
+                </div>
+                
+                <div class="player-controls">
+                    <div id="now-playing">
+                        <span>📺</span>
+                        <span>Select a channel to start streaming</span>
+                    </div>
+                    <div class="control-buttons">
+                        <button onclick="player.playPrevious()">⏮ Previous</button>
+                        <button onclick="player.stopCurrentStream()">⏹ Stop</button>
+                        <button onclick="player.playNext()">Next ⏭</button>
+                    </div>
+                </div>
+
+                <div class="stats">
+                    <h3>Playlist Statistics</h3>
+                    <div class="stats-grid" id="stats-container">
+                        <div class="loading">Loading statistics...</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="channel-section">
+                <div id="channel-list">
+                    <div class="loading">Loading channels...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Include HLS.js for HLS stream support -->
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+    
+    <!-- Include M3U Parser -->
+    <script src="../m3u-parser.js"></script>
+    
+    <script>
+        let parser;
+        let player;
+
+        // Initialize the application
+        async function init() {
+            try {
+                // Load and parse the M3U playlist
+                const response = await fetch('../lista.m3u');
+                const content = await response.text();
+                parser = new M3UParser(content);
+                
+                // Initialize player
+                player = new M3UPlayer(parser, {
+                    videoElementId: 'video-player',
+                    containerElementId: 'channel-list',
+                    autoplay: true
+                });
+                
+                // Create channel list UI
+                player.createChannelList();
+                
+                // Display statistics
+                displayStatistics();
+                
+                // Auto-play first channel (optional)
+                // const channels = parser.getChannels();
+                // if (channels.length > 0) {
+                //     player.playChannel(channels[0]);
+                // }
+                
+            } catch (error) {
+                console.error('Error initializing player:', error);
+                document.getElementById('channel-list').innerHTML = `
+                    <div class="error">
+                        <strong>Error loading playlist:</strong><br>
+                        ${error.message}
+                    </div>
+                `;
+            }
+        }
+
+        // Display playlist statistics
+        function displayStatistics() {
+            const stats = parser.getStatistics();
+            const statsContainer = document.getElementById('stats-container');
+            
+            statsContainer.innerHTML = `
+                <div class="stat-item">
+                    <div class="stat-value">${stats.totalChannels}</div>
+                    <div class="stat-label">Total Channels</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">${stats.groups}</div>
+                    <div class="stat-label">Categories</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">${stats.channelsWithLogos}</div>
+                    <div class="stat-label">With Logos</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">${stats.streamTypes.hls || 0}</div>
+                    <div class="stat-label">HLS Streams</div>
+                </div>
+            `;
+        }
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            if (!player || !player.getCurrentChannel()) return;
+            
+            switch(e.key) {
+                case 'ArrowRight':
+                    player.playNext();
+                    break;
+                case 'ArrowLeft':
+                    player.playPrevious();
+                    break;
+                case ' ':
+                    e.preventDefault();
+                    const video = document.getElementById('video-player');
+                    if (video.paused) {
+                        video.play();
+                    } else {
+                        video.pause();
+                    }
+                    break;
+            }
+        });
+
+        // Initialize when page loads
+        window.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
