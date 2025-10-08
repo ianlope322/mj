@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tocador Negro – Mockup + Lista de Corte</title>
+  <style>
+    :root{
+      --bg:#0b0b0d;
+      --surface:#121214;
+      --panel:#18181b;
+      --muted:#9aa0aa;
+      --text:#f0f2f5;
+      --accent:#22d3ee;
+      --good:#22c55e;
+      --bad:#ef4444;
+      --line:#2a2b31;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; background:var(--bg); color:var(--text);
+      font:14px/1.4 system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+    header{
+      padding:14px 18px; background:linear-gradient(180deg, #111114, #0b0b0d);
+      border-bottom:1px solid var(--line);
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+    }
+    header h1{font-size:16px; margin:0; font-weight:700; letter-spacing:.3px}
+    .wrap{
+      display:grid; grid-template-columns: 400px 1fr 420px; gap:14px;
+      height:calc(100% - 58px); padding:14px;
+    }
+    .card{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:12px}
+    .card h3{margin:0 0 10px 0; font-size:13px; letter-spacing:.2px; color:var(--muted); text-transform:uppercase}
+
+    /* Controles */
+    .grid{display:grid; grid-template-columns: 1fr 1fr; gap:8px}
+    label{display:flex; flex-direction:column; gap:6px; background:var(--panel); border:1px solid var(--line); padding:8px; border-radius:10px}
+    label span{font-size:12px; color:var(--muted)}
+    input[type=number]{
+      appearance:textfield; background:#111216; color:var(--text);
+      border:1px solid #2a2b31; border-radius:8px; padding:8px 10px; width:100%;
+    }
+    input[type=range]{width:100%}
+    .row{display:flex; gap:8px; align-items:center; flex-wrap:wrap}
+    button{
+      background:var(--accent); color:#001018; border:none; padding:10px 14px; border-radius:10px; font-weight:700; cursor:pointer;
+    }
+    button.secondary{background:#24262b; color:var(--text); border:1px solid var(--line)}
+    .muted{color:var(--muted)}
+
+    /* Lienzo */
+    #stageWrap{display:flex; align-items:center; justify-content:center; height:100%;}
+    #stage{width:100%; height:100%; background:#0f0f12; border:1px dashed #2a2b31; border-radius:12px}
+    svg{text-rendering:geometricPrecision}
+
+    /* Tablas */
+    table{width:100%; border-collapse:collapse;}
+    th,td{border-bottom:1px solid var(--line); padding:6px 8px; text-align:left; font-variant-numeric:tabular-nums}
+    th{color:var(--muted); font-weight:600; font-size:12px}
+    tbody tr:hover{background:#15161b}
+    .pill{display:inline-block; padding:2px 8px; border:1px solid var(--line); border-radius:999px; background:#121318; color:var(--muted); font-size:12px}
+
+    details{background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:8px 10px}
+    details summary{cursor:pointer}
+    .small{font-size:12px}
+    footer{padding:8px 14px; color:var(--muted)}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Tocador color negro — Mockup, Lista de Corte y BOM</h1>
+    <div class="row">
+      <button id="btnCsv">Exportar CSV (lista de corte)</button>
+      <button id="btnPng" class="secondary">Descargar PNG del mockup</button>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <!-- Controles -->
+    <section class="card">
+      <h3>Parámetros</h3>
+      <div class="grid">
+        <label>
+          <span>Ancho total (mm)</span>
+          <input id="ancho" type="number" value="1100" min="700" max="1800" step="10">
+        </label>
+        <label>
+          <span>Profundidad (mm)</span>
+          <input id="profundidad" type="number" value="450" min="350" max="700" step="10">
+        </label>
+        <label>
+          <span>Altura mesa (mm)</span>
+          <input id="alturaMesa" type="number" value="750" min="680" max="900" step="5">
+        </label>
+        <label>
+          <span>Altura panel espejo (mm)</span>
+          <input id="alturaPanel" type="number" value="900" min="600" max="1400" step="10">
+        </label>
+        <label>
+          <span>Espesor melamina (mm)</span>
+          <input id="espesor" type="number" value="18" min="15" max="25" step="1">
+        </label>
+        <label>
+          <span>Ancho cajonera (mm)</span>
+          <input id="anchoCajonera" type="number" value="400" min="300" max="550" step="10">
+        </label>
+        <label>
+          <span>N.º cajones</span>
+          <input id="numCajones" type="number" value="4" min="2" max="6" step="1">
+        </label>
+        <label>
+          <span>Marco del espejo (mm)</span>
+          <input id="marco" type="number" value="90" min="50" max="140" step="5">
+        </label>
+        <label>
+          <span>N.º bombillas</span>
+          <input id="numBombillas" type="number" value="10" min="6" max="16" step="1">
+        </label>
+        <label>
+          <span>Vidrio superior (mm)</span>
+          <input id="grosorVidrio" type="number" value="6" min="4" max="10" step="1">
+        </label>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <span class="pill">Color: Negro (RAL 9005 aprox.)</span>
+        <span class="pill">Tablero: Melamina o MDF pintado</span>
+      </div>
+      <p class="small muted" style="margin-top:8px">Los cálculos usan holguras estándar. Ajusta a tu herraje real.</p>
+    </section>
+
+    <!-- Lienzo -->
+    <section class="card" id="stageWrap">
+      <svg id="stage" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid meet" aria-label="Mockup del tocador">
+        <!-- El contenido se dibuja por JS -->
+      </svg>
+    </section>
+
+    <!-- Listas -->
+    <section class="card" style="overflow:auto">
+      <h3>Lista de corte (melamina y derivados)</h3>
+      <table id="tablaCorte">
+        <thead>
+          <tr>
+            <th>Pieza</th><th>Cantidad</th><th>Ancho (mm)</th><th>Alto/Largo (mm)</th><th>Material</th><th>Espesor</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+      <h3 style="margin-top:14px">BOM – Materiales y herrajes</h3>
+      <table id="tablaBom">
+        <thead>
+          <tr>
+            <th>Elemento</th><th>Cantidad/Medida</th><th>Notas</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+      <h3 style="margin-top:14px">Pasos de armado y cableado</h3>
+      <details open>
+        <summary>Ver instrucciones</summary>
+        <ol id="instrucciones" style="margin-top:8px"></ol>
+      </details>
+    </section>
+  </div>
+
+  <footer class="small">Cálculos aproximados para aprendizaje. Revisa tolerancias de tus herrajes reales.</footer>
+
+<script>
+(function(){
+  const $ = (sel) => document.querySelector(sel);
+  const stage = $('#stage');
+  const inputs = {
+    ancho: $('#ancho'),
+    profundidad: $('#profundidad'),
+    alturaMesa: $('#alturaMesa'),
+    alturaPanel: $('#alturaPanel'),
+    espesor: $('#espesor'),
+    anchoCajonera: $('#anchoCajonera'),
+    numCajones: $('#numCajones'),
+    marco: $('#marco'),
+    numBombillas: $('#numBombillas'),
+    grosorVidrio: $('#grosorVidrio'),
+  };
+
+  // Utilidades de dibujo SVG
+  function clearSvg(){ while(stage.firstChild) stage.removeChild(stage.firstChild); }
+  function rect(x,y,w,h,opts={}){
+    const r = document.createElementNS('http://www.w3.org/2000/svg','rect');
+    r.setAttribute('x',x); r.setAttribute('y',y); r.setAttribute('width',w); r.setAttribute('height',h);
+    r.setAttribute('rx', opts.rx ?? 6);
+    if(opts.fill) r.setAttribute('fill', opts.fill);
+    if(opts.stroke){ r.setAttribute('stroke', opts.stroke); r.setAttribute('stroke-width', opts.strokeWidth ?? 2); }
+    if(opts.opacity != null) r.setAttribute('opacity', opts.opacity);
+    stage.appendChild(r); return r;
+  }
+  function circle(cx,cy,r,opts={}){
+    const c = document.createElementNS('http://www.w3.org/2000/svg','circle');
+    c.setAttribute('cx',cx); c.setAttribute('cy',cy); c.setAttribute('r',r);
+    if(opts.fill) c.setAttribute('fill', opts.fill);
+    if(opts.stroke){ c.setAttribute('stroke', opts.stroke); c.setAttribute('stroke-width', opts.strokeWidth ?? 2); }
+    if(opts.opacity != null) c.setAttribute('opacity', opts.opacity);
+    stage.appendChild(c); return c;
+  }
+  function text(x,y,txt,opts={}){
+    const t = document.createElementNS('http://www.w3.org/2000/svg','text');
+    t.setAttribute('x',x); t.setAttribute('y',y); t.textContent = txt;
+    t.setAttribute('fill', opts.fill ?? '#d3d6dd');
+    t.setAttribute('font-size', opts.size ?? 16);
+    t.setAttribute('font-family','system-ui,Segoe UI,Roboto');
+    stage.appendChild(t); return t;
+  }
+
+  // Conversión y formato
+  const fmt = (n) => Number(n).toLocaleString('es-ES', {maximumFractionDigits:0});
+
+  // Cálculo principal
+  function readParams(){
+    return {
+      ancho: +inputs.ancho.value,
+      profundidad: +inputs.profundidad.value,
+      alturaMesa: +inputs.alturaMesa.value,
+      alturaPanel: +inputs.alturaPanel.value,
+      espesor: +inputs.espesor.value,
+      anchoCajonera: +inputs.anchoCajonera.value,
+      numCajones: +inputs.numCajones.value,
+      marco: +inputs.marco.value,
+      numBombillas: +inputs.numBombillas.value,
+      grosorVidrio: +inputs.grosorVidrio.value,
+    };
+  }
+
+  function drawVanity(){
+    clearSvg();
+    const p = readParams();
+
+    // Escala: encajar ancho total ~ 900 px dentro del SVG (1200 x 800)
+    const maxW = 1000, maxH = 680;
+    const drawW = p.ancho;
+    const drawH = p.alturaMesa + p.alturaPanel + 40; // margen
+    const scale = Math.min(maxW/drawW, maxH/drawH);
+    const offsetX = (1200 - drawW*scale)/2;
+    const offsetY = (800 - drawH*scale)/2 + 10;
+
+    // Funciones para convertir mm -> px
+    const mm = (v) => v*scale;
+    const X = (v) => offsetX + mm(v);
+    const Y = (v) => offsetY + mm(v);
+
+    // Paleta del mueble negro
+    const wood = '#0f1116';
+    const woodEdge = '#2e313a';
+    const glass = '#56c1ff';
+
+    // Suelo base
+    rect(40, 760, 1120, 10, {fill:'#0a0a0c', stroke:'#222'});
+
+    // Mesa
+    const topY = p.alturaPanel + 20; // desde arriba del panel
+
+    // Panel espejo (portador)
+    rect(X(0), Y(0), mm(p.ancho), mm(p.alturaPanel), {fill:wood, stroke:woodEdge});
+
+    // Apertura del espejo
+    const mirrorW = Math.max(200, p.ancho - 2*p.marco);
+    const mirrorH = Math.max(200, p.alturaPanel - 2*p.marco);
+    rect(X(p.marco), Y(p.marco), mm(mirrorW), mm(mirrorH), {fill:'#0b0d10', stroke:'#434854'});
+
+    // Vidrio espejo dentro
+    rect(X(p.marco)+4, Y(p.marco)+4, mm(mirrorW)-8, mm(mirrorH)-8, {fill:'#0f1216', stroke:'#5b6476', strokeWidth:1, opacity:0.9});
+
+    // Bombillas alrededor: distribuir en perímetro
+    const bulbs = p.numBombillas;
+    const perim = 2*(mirrorW + mirrorH);
+    const spacing = perim / bulbs;
+    let run = 0, cx = p.marco, cy = p.marco, side = 0; // 0 top, 1 right, 2 bottom, 3 left
+    for(let i=0;i<bulbs;i++){
+      // avanzar 'spacing' a lo largo del perímetro del hueco exterior del marco
+      run += spacing;
+      let d = run;
+      // Normalizar d en cada lado
+      const sides = [mirrorW, mirrorH, mirrorW, mirrorH];
+      side = 0;
+      let passed = 0;
+      for(let s=0;s<4;s++){
+        if(d <= sides[s]){ side = s; break; } else { d -= sides[s]; passed += sides[s]; }
+      }
+      let bx, by;
+      const pad = Math.min(50, p.marco/2);
+      if(side===0){ bx = p.marco + d; by = p.marco - pad; }
+      else if(side===1){ bx = p.marco + mirrorW + pad; by = p.marco + d; }
+      else if(side===2){ bx = p.marco + mirrorW - d; by = p.marco + mirrorH + pad; }
+      else { bx = p.marco - pad; by = p.marco + mirrorH - d; }
+      circle(X(bx), Y(by), 10, {fill:'#ffffff', stroke:'#9ea3ae'});
+    }
+
+    // Tapa de mesa
+    rect(X(0), Y(p.alturaPanel), mm(p.ancho), mm(p.espesor), {fill:'#0a0b0f', stroke:woodEdge});
+
+    // Vidrio sobre la tapa
+    rect(X(0)+4, Y(p.alturaPanel)-mm(p.grosorVidrio)-2, mm(p.ancho)-8, mm(p.grosorVidrio), {fill:glass, opacity:0.18, stroke:'#57a6c6', strokeWidth:1});
+
+    // Costado izquierdo
+    rect(X(0), Y(p.alturaPanel + p.espesor), mm(p.espesor), mm(p.alturaMesa - p.espesor), {fill:wood, stroke:woodEdge});
+
+    // Módulo cajonera (dos costados)
+    const modX = p.ancho - p.anchoCajonera;
+    rect(X(modX - p.espesor), Y(p.alturaPanel + p.espesor), mm(p.espesor), mm(p.alturaMesa - p.espesor), {fill:wood, stroke:woodEdge}); // costado izq de la cajonera
+    rect(X(p.ancho - p.espesor), Y(p.alturaPanel + p.espesor), mm(p.espesor), mm(p.alturaMesa - p.espesor), {fill:wood, stroke:woodEdge}); // costado der exterior
+
+    // Frentes de cajón
+    const frenteW = p.anchoCajonera - 2; // holgura total 2 mm
+    const frenteX = p.ancho - p.anchoCajonera + 1;
+    const frenteY0 = p.alturaPanel + p.espesor + 6; // margen superior
+    const frenteH = (p.alturaMesa - p.espesor - 6*(p.numCajones+1)) / p.numCajones; // repartir con separaciones
+    for(let i=0;i<p.numCajones;i++){
+      const fy = frenteY0 + i*(frenteH + 6);
+      rect(X(frenteX), Y(fy), mm(frenteW), mm(frenteH), {fill:'#0b0d12', stroke:'#3a3f49'});
+      // tirador
+      rect(X(frenteX + frenteW/2 - 40), Y(fy + frenteH/2 - 4), mm(80), mm(8), {fill:'#7b818f', stroke:'#9299ab'});
+    }
+
+    // Travesaño trasero (simplificado)
+    rect(X(p.espesor), Y(p.alturaPanel + p.espesor + (p.alturaMesa/2 - 40)), mm(p.ancho - p.anchoCajonera - p.espesor*2), mm(80), {fill:'#0e1015', stroke:woodEdge, opacity:0.9});
+
+    // Títulos de medidas
+    text(X(0), Y(p.alturaPanel) - 18, `Ancho ${fmt(p.ancho)} mm`, {size:14});
+    text(X(p.ancho+10), Y(p.alturaPanel + p.espesor + 20), `Altura mesa ${fmt(p.alturaMesa)} mm`, {size:14, fill:'#a8b3c2'});
+    text(X(p.ancho+10), Y(18), `Panel espejo ${fmt(p.alturaPanel)} mm`, {size:14, fill:'#a8b3c2'});
+  }
+
+  // Lista de corte
+  function buildCutList(){
+    const p = readParams();
+    const esp = p.espesor;
+    const piezas = [];
+    // Estructura base
+    piezas.push({pieza:'Tapa mesa', qty:1, ancho:p.ancho, alto:p.profundidad, material:'Melamina Negra', esp:esp});
+    piezas.push({pieza:'Costado izquierdo', qty:1, ancho:esp, alto:p.alturaMesa - esp, material:'Melamina Negra', esp:esp});
+    piezas.push({pieza:'Cajonera - costado izquierdo', qty:1, ancho:esp, alto:p.alturaMesa - esp, material:'Melamina Negra', esp:esp});
+    piezas.push({pieza:'Cajonera - costado derecho', qty:1, ancho:esp, alto:p.alturaMesa - esp, material:'Melamina Negra', esp:esp});
+    piezas.push({pieza:'Cajonera - base', qty:1, ancho:p.anchoCajonera - esp*2, alto:p.profundidad - esp, material:'Melamina Negra', esp:esp});
+    piezas.push({pieza:'Travesaño trasero', qty:1, ancho:p.ancho - p.anchoCajonera - esp*2, alto:80, material:'Melamina Negra', esp:esp});
+
+    // Frentes de cajón (visibles)
+    const frenteW = p.anchoCajonera - 2; // holgura
+    const frenteH = Math.round((p.alturaMesa - p.espesor - 6*(p.numCajones+1)) / p.numCajones);
+    piezas.push({pieza:'Frentes de cajón', qty:p.numCajones, ancho:frenteW, alto:frenteH, material:'Melamina Negra', esp:18});
+
+    // Cajas de cajón (MDF 12 mm)
+    const luzInterior = p.anchoCajonera - esp*2 - 26; // 13 mm x 2 holguras corredera + juego
+    const largoCajon = p.profundidad - esp - 15; // 15 mm juego trasero
+    const altoCaja = Math.max(90, Math.min(130, frenteH - 40));
+    piezas.push({pieza:'Cajón - laterales', qty:p.numCajones*2, ancho:largoCajon, alto:altoCaja, material:'MDF', esp:12});
+    piezas.push({pieza:'Cajón - traseras', qty:p.numCajones, ancho:luzInterior, alto:altoCaja, material:'MDF', esp:12});
+    piezas.push({pieza:'Cajón - fondos', qty:p.numCajones, ancho:luzInterior, alto:largoCajon, material:'MDF', esp:3});
+
+    // Panel espejo y espejo
+    piezas.push({pieza:'Panel espejo', qty:1, ancho:p.ancho, alto:p.alturaPanel, material:'Melamina Negra', esp:esp});
+    piezas.push({pieza:'Espejo', qty:1, ancho:p.ancho - 2*p.marco - 6, alto:p.alturaPanel - 2*p.marco - 6, material:'Espejo Plata', esp:4});
+
+    // Vidrio superior
+    piezas.push({pieza:'Vidrio templado superior', qty:1, ancho:p.ancho - 8, alto:p.profundidad - 8, material:'Vidrio Templado', esp:p.grosorVidrio});
+
+    return piezas;
+  }
+
+  function renderCutList(){
+    const tbody = document.querySelector('#tablaCorte tbody');
+    tbody.innerHTML = '';
+    const piezas = buildCutList();
+    for(const it of piezas){
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td>${it.pieza}</td><td>${it.qty}</td><td>${fmt(it.ancho)}</td><td>${fmt(it.alto)}</td><td>${it.material}</td><td>${it.esp}</td>`;
+      tbody.appendChild(tr);
+    }
+  }
+
+  function renderBOM(){
+    const p = readParams();
+    const tbody = document.querySelector('#tablaBom tbody');
+    tbody.innerHTML = '';
+
+    const piezas = buildCutList();
+    const areaMelamina = piezas.filter(x=>x.material.includes('Melamina')).reduce((s,x)=> s + (x.ancho*x.alto*x.qty)/1e6, 0);
+    const metrosCanto = (p.ancho*2 + p.profundidad*2) // tapa 4 cantos
+      + (p.alturaMesa - p.espesor) // costado izq vista al frente
+      + (p.alturaMesa - p.espesor) // costado der exterior
+      + (p.alturaPanel*2 + p.ancho*2); // contorno del panel (opcional)
+
+    const rows = [
+      ['Melamina Negra ' + p.espesor + ' mm', areaMelamina.toFixed(2) + ' m²', 'Incluye panel espejo y cajonera'],
+      ['Canto ABS negro 1 mm', Math.ceil(metrosCanto/1000) + ' m', 'Cantos visibles (aprox.)'],
+      ['Vidrio templado ' + p.grosorVidrio + ' mm', `${fmt(p.ancho-8)} x ${fmt(p.profundidad-8)} mm`, 'Bordes pulidos'],
+      ['Espejo 4 mm', `${fmt(p.ancho - 2*p.marco - 6)} x ${fmt(p.alturaPanel - 2*p.marco - 6)} mm`, 'Silicona neutra negra'],
+      ['Portalámparas E27 negros', p.numBombillas, 'Embellecedor negro'],
+      ['Bombillas LED globo', p.numBombillas, '3000–4000K, 7–9W'],
+      ['Cable 2x1 mm² + ficha', (Math.round(p.numBombillas*0.6 + 2)) + ' m', 'Con interruptor o dimmer'],
+      ['Interruptor/dimmer negro', 1, 'Montaje lateral del panel'],
+      ['Correderas telescópicas 400 mm', p.numCajones*2, 'Una por lado de cada cajón'],
+      ['Tiradores negro mate', p.numCajones, 'Centros 96–128 mm'],
+      ['Tornillos confirmat 7x50', 24, 'Estructura principal'],
+      ['Tornillos madera 4x30', 60, 'Cajonera y herrajes'],
+    ];
+    for(const r of rows){
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td>${r[0]}</td><td>${r[1]}</td><td>${r[2] ?? ''}</td>`;
+      tbody.appendChild(tr);
+    }
+  }
+
+  function renderSteps(){
+    const p = readParams();
+    const ol = document.querySelector('#instrucciones');
+    ol.innerHTML = '';
+    const pasos = [
+      'Cantea piezas visibles con ABS negro. Marca centros y referencias.',
+      'Arma la cajonera: une base con ambos costados usando confirmat; añade trasera opcional.',
+      'Presenta correderas en costados de cajonera a la altura de cada cajón; fija.',
+      'Monta costado izquierdo al nivel de la tapa usando escuadras o confirmat.',
+      'Une cajonera y costado izquierdo con el travesaño trasero para rigidizar.',
+      'Atornilla la tapa desde abajo (escuadras) o por confirmat ocultos; verifica escuadras.',
+      'Arma cada caja de cajón (laterales + trasera + fondo) y colócala en correderas.',
+      'Centra y fija frentes de cajón con prensas; luego atornilla desde dentro.',
+      'Fija tiradores. Comprueba alineación con separaciones homogéneas.',
+      'Coloca el panel del espejo atornillado a la tapa por la parte posterior.',
+      'Pega el espejo al hueco con silicona neutra negra y calzos temporales.',
+      'Perfora para portalámparas a perímetro del marco; instala E27 y cablea en paralelo.',
+      'Instala interruptor/dimmer lateral; prueba todas las bombillas.',
+      'Coloca el vidrio templado sobre la tapa con topes transparentes.',
+    ];
+    for(const s of pasos){
+      const li = document.createElement('li'); li.textContent = s; ol.appendChild(li);
+    }
+  }
+
+  function updateAll(){ drawVanity(); renderCutList(); renderBOM(); renderSteps(); }
+
+  // CSV
+  function exportCsv(){
+    const piezas = buildCutList();
+    const header = ['pieza','cantidad','ancho_mm','alto_mm','material','espesor_mm'];
+    const rows = [header.join(',')];
+    for(const it of piezas){
+      rows.push([it.pieza, it.qty, it.ancho, it.alto, it.material, it.esp].join(','));
+    }
+    const blob = new Blob([rows.join('\n')], {type:'text/csv;charset=utf-8;'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'lista_corte_tocador_negro.csv'; a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  // PNG del SVG
+  async function downloadPng(){
+    const xml = new XMLSerializer().serializeToString(stage);
+    const svg64 = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(xml);
+    const img = new Image();
+    img.src = svg64;
+    await img.decode().catch(()=>{});
+    const canvas = document.createElement('canvas');
+    canvas.width = 1600; canvas.height = 1000;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#0b0b0d'; ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.drawImage(img, 200, 100, 1200, 800);
+    const link = document.createElement('a');
+    link.download = 'tocador_negro_mockup.png';
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+  }
+
+  // Eventos
+  Object.values(inputs).forEach(inp => inp.addEventListener('input', updateAll));
+  document.getElementById('btnCsv').addEventListener('click', exportCsv);
+  document.getElementById('btnPng').addEventListener('click', downloadPng);
+
+  updateAll();
+})();
+</script>
+</body>
+</html>
