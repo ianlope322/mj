@@ -1,0 +1,25 @@
+{
+  "name": "tv-player-black-controls",
+  "version": "1.0.0",
+  "description": "Reproductor de TV con controles en color negro",
+  "main": "index.html",
+  "scripts": {
+    "start": "python3 server.py",
+    "serve": "npx http-server -p 8080 --cors",
+    "dev": "npx live-server --port=8080"
+  },
+  "keywords": [
+    "tv",
+    "player",
+    "m3u",
+    "streaming",
+    "hls",
+    "video"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "http-server": "^14.1.1",
+    "live-server": "^1.2.2"
+  }
+}
